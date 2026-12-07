@@ -46,11 +46,20 @@ if (yearP) {
 // form script
 const form = document.querySelector("#contact-form");
 const nameInput = document.querySelector("#name");
+const emailInput = document.querySelector("#email");
+const messageInput = document.querySelector("#message");
+const contactEmail = "ibanphilippe33@icloud.com";
 form?.addEventListener("submit", (event) => {
     event.preventDefault();
-    const name = nameInput?.value ?? "";
-    const message = `Thank you ${name}, your message has been sent.`;
+    const name = nameInput?.value.trim() ?? "";
+    const email = emailInput?.value.trim() ?? "";
+    const body = `${messageInput?.value.trim() ?? ""}\n\n${name}\n${email}`;
+    // open the user's mail client with the message pre-filled
+    const subject = encodeURIComponent(`Portfolio contact from ${name}`);
+    window.location.href = `mailto:${contactEmail}?subject=${subject}&body=${encodeURIComponent(body)}`;
+    const message = `Thank you ${name}, your mail client has been opened to send your message.`;
     showPopup(message); // calling the popup function with the message that has to appear on it
+    form.reset();
 });
 // popup message
 function showPopup(message) {
@@ -58,7 +67,7 @@ function showPopup(message) {
     overlay.className = "dark-bg";
     overlay.innerHTML = `
         <div class="confirmation-popup">
-            <h1>Message sent</h1>
+            <h1>Almost done!</h1>
             <p></p>
             <button type="button">OK</button>
         </div>
