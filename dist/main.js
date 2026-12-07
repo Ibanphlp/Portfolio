@@ -35,7 +35,7 @@ skills.forEach(skill => skillsList?.appendChild(renderSkill(skill)));
 function renderYear(currentYear) {
     const yearP = document.createElement("p");
     yearP.className = "footer-p";
-    yearP.textContent = `© ${currentYear} Iban Philippe - All right reserved.`;
+    yearP.textContent = `© ${currentYear} Iban Philippe - All rights reserved.`;
     return yearP;
 }
 const currentYear = new Date().getFullYear();

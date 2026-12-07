@@ -47,7 +47,7 @@ function renderYear(currentYear : number): HTMLElement {
     const yearP = document.createElement("p");
 
     yearP.className = "footer-p";
-    yearP.textContent = `© ${currentYear} Iban Philippe - All right reserved.`;
+    yearP.textContent = `© ${currentYear} Iban Philippe - All rights reserved.`;
 
     return yearP;
 }
